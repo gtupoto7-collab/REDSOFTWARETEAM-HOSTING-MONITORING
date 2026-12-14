@@ -13,11 +13,22 @@
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       background-image: radial-gradient(circle at 50% 0%, rgba(255,30,56,0.22), transparent 60%);
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 34px 20px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px; }
     .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-    h1 { margin: 0; font-size: 2rem; letter-spacing: 0.4px; }
+    h1 { margin: 0; font-size: 1.95rem; letter-spacing: 0.4px; }
     h1 span { color: #ff1e38; }
     .sub { color: #9c9eb0; font-size: 0.92rem; margin-top: 4px; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-render {
+      background: #46e3b7;
+      color: #07100d;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .btn-render:hover { opacity: 0.9; }
     .shield-box {
       background: rgba(0, 230, 118, 0.08);
       border: 1px solid #00e676;
@@ -65,6 +76,15 @@
       margin-bottom: 12px;
     }
     .target-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill-live {
+      color: #07100d;
+      background: #00e676;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
     .pill-ok {
       color: #00e676;
       border: 1px solid #00e676;
@@ -88,11 +108,12 @@
     .open { color: #00e676; border-color: #00e676; background: rgba(0,230,118,0.08); }
     .closed { color: #9c9eb0; background: #12141e; }
     .meta { margin-top: 8px; font-size: 0.82rem; color: #9c9eb0; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-    .plan { background: #0b0c12; border: 1px solid #202334; border-radius: 10px; padding: 14px; }
-    .plan h3 { margin: 0 0 6px; font-size: 1rem; color: #ff5468; }
-    .price { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .box-item { background: #0b0c12; border: 1px solid #202334; border-radius: 10px; padding: 14px; }
+    .box-item h3 { margin: 0 0 6px; font-size: 1rem; color: #ff5468; }
+    .price { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
     a { color: #ff5468; text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -100,47 +121,72 @@
     <div class="header">
       <div>
         <h1>RED<span>SOFTWARE</span>TEAM-HOSTING-MONITORING</h1>
-        <div class="sub">RED SOFTWARE TEAM LTD · Хостинг контрол, жив мониторинг и проверка на портове</div>
+        <div class="sub">RED SOFTWARE TEAM LTD · Всеки може да закачи линк • Жив статус LIVE след build • Портове и защита</div>
       </div>
-      <button class="btn-dark" onclick="runScan()">🔄 Провери всички сега</button>
+      <div class="top-actions">
+        <a class="btn-render" href="https://dashboard.render.com/" target="_blank" rel="noopener">🚀 Render Dashboard</a>
+        <button class="btn-dark" onclick="runScan()">🔄 Провери всички сега</button>
+      </div>
     </div>
 
     <div class="shield-box">
       <strong>🛡️ СИСТЕМАТА Е ЗАЩИТЕНА И ПОДДЪРЖА АКТИВЕН РЕЖИМ</strong>
       <p>
-        Мониторингът следи хостваните сайтове и услуги в реално време, проверява отворени TCP портове, време за отговор (ms) и HTTPS връзка,
-        а вграденият heartbeat поддържа услугата будна и готова за проверка.
+        Всеки потребител или клиент може да закачи свой линк към хостинг мониторинга. При добавяне и проверка системата следи
+        отворените TCP портове, времето за отговор (ms) и HTTPS статуса, отбелязвайки активните цели като <strong>LIVE</strong> след build,
+        а вграденият heartbeat поддържа услугата будна.
       </p>
     </div>
 
     <div class="card">
       <form id="addForm">
-        <input type="text" id="owner" placeholder="Проект / Клиент / Хостинг" required />
-        <input type="text" id="url" placeholder="Адрес (https://...)" required />
+        <input type="text" id="owner" placeholder="Име / Фирма / Проект" required />
+        <input type="text" id="url" placeholder="Закачи линк (https://...)" required />
         <input type="text" id="ports" placeholder="Портове (по подразбиране: 80, 443, 8080, 3000)" />
-        <button type="submit">+ Добави към мониторинга</button>
+        <button type="submit">+ Закачи линк</button>
       </form>
     </div>
 
-    <div class="card" id="targetsBox">Зареждане на хостинг мониторинга...</div>
+    <div class="card" id="targetsBox">Зареждане на закачените линкове и живия мониторинг...</div>
 
     <div class="card">
-      <strong>RED SOFTWARE TEAM LTD · Хостинг и мониторинг решения</strong>
-      <div class="plans">
-        <div class="plan">
-          <h3>Starter Web & Guard</h3>
+      <strong>🤖 Безплатни мониторинг инструменти, ping и alert bot-ове (за поддържане LIVE и известия)</strong>
+      <div class="grid-3">
+        <div class="box-item">
+          <h3>UptimeRobot (Free)</h3>
+          <div class="price">Безплатно</div>
+          <div class="sub">Следи HTTP/HTTPS и <code>/api/health</code> на всеки 5 минути, пази услугата жива и праща сигнали при спад. <a href="https://uptimerobot.com/" target="_blank" rel="noopener">Отвори →</a></div>
+        </div>
+        <div class="box-item">
+          <h3>Cron-job.org (Free)</h3>
+          <div class="price">Безплатно</div>
+          <div class="sub">Безплатни регулярни HTTP/ping заявки към хостинг линковете и health точките по зададен интервал. <a href="https://cron-job.org/" target="_blank" rel="noopener">Отвори →</a></div>
+        </div>
+        <div class="box-item">
+          <h3>Telegram Alert Bot + Healthchecks</h3>
+          <div class="price">Безплатно</div>
+          <div class="sub">Свържи <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a> или <a href="https://healthchecks.io/" target="_blank" rel="noopener">Healthchecks.io</a> за мигновени известия при промяна на статуса.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>RED SOFTWARE TEAM LTD · Хостинг, сайтове и мониторинг</strong>
+      <div class="grid-3">
+        <div class="box-item">
+          <h3>Starter Web & Monitoring</h3>
           <div class="price">от 50€</div>
-          <div class="sub">Пускане на уеб решение, базов мониторинг и проверка на достъпност.</div>
+          <div class="sub">Изработка и пускане на уеб сайт/приложение, проверка на портове и активен мониторинг.</div>
         </div>
-        <div class="plan">
-          <h3>Hosting + Port Watch</h3>
-          <div class="price">24/7 Active</div>
-          <div class="sub">Следене на TCP портове, латентност, HTTPS статус и автоматични проверки.</div>
+        <div class="box-item">
+          <h3>Render & Hosting Control</h3>
+          <div class="price">LIVE After Build</div>
+          <div class="sub">Бърз деплой, проверка на статуса след build и контрол на достъпността на проектите.</div>
         </div>
-        <div class="plan">
-          <h3>Контакт & Поддръжка</h3>
+        <div class="box-item">
+          <h3>Връзка с екипа</h3>
           <div class="price">0879101752</div>
-          <div class="sub">Telegram: <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a></div>
+          <div class="sub">Render панел: <a href="https://dashboard.render.com/" target="_blank" rel="noopener">dashboard.render.com</a> · Telegram: <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a></div>
         </div>
       </div>
     </div>
@@ -159,12 +205,14 @@
 
     function render(items) {
       if (!items || !items.length) {
-        box.innerHTML = '<span style="color:#9c9eb0;">Няма добавени хостинг цели още. Добави адрес по-горе, за да стартира живият мониторинг и проверката на портове.</span>';
+        box.innerHTML = '<span style="color:#9c9eb0;">Все още няма закачени линкове. Въведи адрес по-горе и натисни „+ Закачи линк“, за да видиш статуса LIVE след build.</span>';
         return;
       }
 
       box.innerHTML = items.map(t => {
-        const badgeClass = t.online ? 'pill-ok' : 'pill-warn';
+        const isLive = Boolean(t.online);
+        const liveTag = '<span class="pill-live">' + (isLive ? 'LIVE' : 'OFFLINE') + '</span>';
+        const stateTag = '<span class="' + (isLive ? 'pill-ok' : 'pill-warn') + '">' + (t.liveLabel || (isLive ? 'LIVE СЛЕД BUILD' : 'CHECK / BUILD')) + '</span>';
         const portsHtml = (t.portResults || []).map(p =>
           '<span class="port ' + (p.open ? 'open' : 'closed') + '">Port ' + p.port + ': ' + (p.open ? 'OPEN (' + p.ms + 'ms)' : 'CLOSED') + '</span>'
         ).join('');
@@ -172,12 +220,12 @@
         return '<div class="target">' +
           '<div class="target-top">' +
             '<div><strong>' + t.owner + '</strong> · <a href="' + t.url + '" target="_blank" rel="noopener">' + t.url + '</a></div>' +
-            '<span class="' + badgeClass + '">' + (t.statusBadge || 'PROTECTED') + '</span>' +
+            '<div class="badges">' + liveTag + stateTag + '</div>' +
           '</div>' +
           '<div class="ports">' + portsHtml + '</div>' +
-          '<div class="meta">HTTP: ' + (t.httpCode || '-') + ' | Latency: ' + (t.latencyMs || 0) + ' ms | SSL: ' + (t.ssl ? 'ДА' : 'ПРОВЕРКА') + ' | Статус: ' + (t.note || 'Активно') + ' | Последна проверка: ' + (t.lastCheck || '-') + '</div>' +
-          '<div style="margin-top:10px; display:flex; gap:8px;">' +
-            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="checkOne(' + t.id + ')">Провери портове</button>' +
+          '<div class="meta">Build: ' + (t.buildState || 'BUILD OK') + ' | HTTP: ' + (t.httpCode || '-') + ' | Latency: ' + (t.latencyMs || 0) + ' ms | SSL: ' + (t.ssl ? 'ДА' : 'ПРОВЕРКА') + ' | ' + (t.note || '') + ' | Проверено: ' + (t.lastCheck || '-') + '</div>' +
+          '<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">' +
+            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="checkOne(' + t.id + ')">Провери LIVE & портове</button>' +
             '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="removeOne(' + t.id + ')">Премахни</button>' +
           '</div>' +
         '</div>';
