@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDSOFTWARETEAM-HOSTING-MONITORING | RED SOFTWARE TEAM LTD</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #07070b;
+      color: #f4f5f9;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255,30,56,0.22), transparent 60%);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 34px 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: 0.4px; }
+    h1 span { color: #ff1e38; }
+    .sub { color: #9c9eb0; font-size: 0.92rem; margin-top: 4px; }
+    .shield-box {
+      background: rgba(0, 230, 118, 0.08);
+      border: 1px solid #00e676;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .shield-box strong { color: #00e676; display: block; margin-bottom: 5px; }
+    .shield-box p { margin: 0; color: #d9dce8; font-size: 0.92rem; line-height: 1.5; }
+    .card {
+      background: #0f1018;
+      border: 1px solid #242636;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    form { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1;
+      min-width: 170px;
+      background: #07070b;
+      border: 1px solid #2b2e42;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: #ff1e38;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button:hover { background: #d91229; }
+    .btn-dark { background: #1a1d2c; border: 1px solid #2f3349; }
+    .btn-dark:hover { background: #25293d; }
+    .target {
+      background: #0b0c12;
+      border: 1px solid #202334;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .target-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-ok {
+      color: #00e676;
+      border: 1px solid #00e676;
+      background: rgba(0,230,118,0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .pill-warn {
+      color: #ffcc00;
+      border: 1px solid #ffcc00;
+      background: rgba(255,204,0,0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .ports { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .port { font-size: 0.78rem; padding: 4px 9px; border-radius: 6px; font-weight: 700; border: 1px solid #2a2e42; }
+    .open { color: #00e676; border-color: #00e676; background: rgba(0,230,118,0.08); }
+    .closed { color: #9c9eb0; background: #12141e; }
+    .meta { margin-top: 8px; font-size: 0.82rem; color: #9c9eb0; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .plan { background: #0b0c12; border: 1px solid #202334; border-radius: 10px; padding: 14px; }
+    .plan h3 { margin: 0 0 6px; font-size: 1rem; color: #ff5468; }
+    .price { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    a { color: #ff5468; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>RED<span>SOFTWARE</span>TEAM-HOSTING-MONITORING</h1>
+        <div class="sub">RED SOFTWARE TEAM LTD · Хостинг контрол, жив мониторинг и проверка на портове</div>
+      </div>
+      <button class="btn-dark" onclick="runScan()">🔄 Провери всички сега</button>
+    </div>
+
+    <div class="shield-box">
+      <strong>🛡️ СИСТЕМАТА Е ЗАЩИТЕНА И ПОДДЪРЖА АКТИВЕН РЕЖИМ</strong>
+      <p>
+        Мониторингът следи хостваните сайтове и услуги в реално време, проверява отворени TCP портове, време за отговор (ms) и HTTPS връзка,
+        а вграденият heartbeat поддържа услугата будна и готова за проверка.
+      </p>
+    </div>
+
+    <div class="card">
+      <form id="addForm">
+        <input type="text" id="owner" placeholder="Проект / Клиент / Хостинг" required />
+        <input type="text" id="url" placeholder="Адрес (https://...)" required />
+        <input type="text" id="ports" placeholder="Портове (по подразбиране: 80, 443, 8080, 3000)" />
+        <button type="submit">+ Добави към мониторинга</button>
+      </form>
+    </div>
+
+    <div class="card" id="targetsBox">Зареждане на хостинг мониторинга...</div>
+
+    <div class="card">
+      <strong>RED SOFTWARE TEAM LTD · Хостинг и мониторинг решения</strong>
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter Web & Guard</h3>
+          <div class="price">от 50€</div>
+          <div class="sub">Пускане на уеб решение, базов мониторинг и проверка на достъпност.</div>
+        </div>
+        <div class="plan">
+          <h3>Hosting + Port Watch</h3>
+          <div class="price">24/7 Active</div>
+          <div class="sub">Следене на TCP портове, латентност, HTTPS статус и автоматични проверки.</div>
+        </div>
+        <div class="plan">
+          <h3>Контакт & Поддръжка</h3>
+          <div class="price">0879101752</div>
+          <div class="sub">Telegram: <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const box = document.getElementById('targetsBox');
+
+    function parsePorts(val) {
+      const nums = String(val || '')
+        .split(/[,\s]+/)
+        .map(n => Number(n.trim()))
+        .filter(n => Number.isInteger(n) && n >= 1 && n <= 65535);
+      return nums.length ? [...new Set(nums)].slice(0, 12) : [80, 443, 8080, 3000];
+    }
+
+    function render(items) {
+      if (!items || !items.length) {
+        box.innerHTML = '<span style="color:#9c9eb0;">Няма добавени хостинг цели още. Добави адрес по-горе, за да стартира живият мониторинг и проверката на портове.</span>';
+        return;
+      }
+
+      box.innerHTML = items.map(t => {
+        const badgeClass = t.online ? 'pill-ok' : 'pill-warn';
+        const portsHtml = (t.portResults || []).map(p =>
+          '<span class="port ' + (p.open ? 'open' : 'closed') + '">Port ' + p.port + ': ' + (p.open ? 'OPEN (' + p.ms + 'ms)' : 'CLOSED') + '</span>'
+        ).join('');
+
+        return '<div class="target">' +
+          '<div class="target-top">' +
+            '<div><strong>' + t.owner + '</strong> · <a href="' + t.url + '" target="_blank" rel="noopener">' + t.url + '</a></div>' +
+            '<span class="' + badgeClass + '">' + (t.statusBadge || 'PROTECTED') + '</span>' +
+          '</div>' +
+          '<div class="ports">' + portsHtml + '</div>' +
+          '<div class="meta">HTTP: ' + (t.httpCode || '-') + ' | Latency: ' + (t.latencyMs || 0) + ' ms | SSL: ' + (t.ssl ? 'ДА' : 'ПРОВЕРКА') + ' | Статус: ' + (t.note || 'Активно') + ' | Последна проверка: ' + (t.lastCheck || '-') + '</div>' +
+          '<div style="margin-top:10px; display:flex; gap:8px;">' +
+            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="checkOne(' + t.id + ')">Провери портове</button>' +
+            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="removeOne(' + t.id + ')">Премахни</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    async function load() {
+      const res = await fetch('/api/targets');
+      const data = await res.json();
+      render(data.targets || []);
+    }
+
+    async function runScan() {
+      const res = await fetch('/api/scan', { method: 'POST' });
+      const data = await res.json();
+      render(data.targets || []);
+    }
+
+    async function checkOne(id) {
+      const res = await fetch('/api/targets/' + id + '/check', { method: 'POST' });
+      const data = await res.json();
+      render(data.targets || []);
+    }
+
+    async function removeOne(id) {
+      await fetch('/api/targets/' + id, { method: 'DELETE' });
+      await load();
+    }
+
+    document.getElementById('addForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/targets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          owner: document.getElementById('owner').value.trim(),
+          url: document.getElementById('url').value.trim(),
+          ports: parsePorts(document.getElementById('ports').value)
+        })
+      });
+      document.getElementById('url').value = '';
+      await load();
+    });
+
+    load();
+    setInterval(load, 15000);
+  </script>
+</body>
+</html>
