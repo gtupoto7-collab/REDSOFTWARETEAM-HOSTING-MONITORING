@@ -160,110 +160,110 @@
     <div class="header">
       <div>
         <h1>RED<span>SOFTWARE</span>TEAM-HOSTING-MONITORING</h1>
-        <div class="sub">RED SOFTWARE TEAM LTD · Vseki mozhe da zakachi link • Jiv status LIVE sled build • Portove, hosting, ping i botove</div>
+        <div class="sub">RED SOFTWARE TEAM LTD · Всеки може да закачи линк • Жив статус LIVE след build • Портове, хостинг, пинг и ботове</div>
       </div>
       <div class="top-actions">
-        <a class="btn-render" href="https://dashboard.render.com/" target="_blank" rel="noopener">🚀 Render Dashboard</a>
-        <button class="btn-dark" onclick="copyHealthUrl()">📋 Kopiray /api/health</button>
-        <button class="btn-dark" onclick="runScan()">🔄 Proveri vsichki sega</button>
+        <a class="btn-render" href="https://dashboard.render.com/" target="_blank" rel="noopener">🚀 Табло на Render</a>
+        <button class="btn-dark" onclick="copyHealthUrl()">📋 Копирай /api/health</button>
+        <button class="btn-dark" onclick="runScan()">🔄 Провери всички сега</button>
       </div>
     </div>
 
     <div class="shield-box">
-      <strong>🛡️ SISTEMATA E ZASHTITENA I PODDURZHA AKTIVEN REZHIM</strong>
+      <strong>🛡️ СИСТЕМАТА Е ЗАЩИТЕНА И ПОДДЪРЖА АКТИВЕН РЕЖИМ</strong>
       <p>
-        Vseki potrebitel ili klient mozhe da zakachi svoy link kum hosting monitoringa. Pri dobavyane i proverka sistemata sledi
-        otvorenite TCP portove, vremeto za otgovor (ms) i HTTPS statusa, otbelyazvayki aktivnite tseli kato <strong>LIVE</strong> sled build,
-        a vgradeniyat heartbeat poddurzha uslugata budna.
+        Всеки потребител или клиент може да закачи свой линк към хостинг мониторинга. При добавяне и проверка системата следи
+        отворените TCP портове, времето за отговор (ms) и HTTPS статуса, отбелязвайки активните цели като <strong>LIVE</strong> след build,
+        а вграденият heartbeat поддържа услугата будна.
       </p>
     </div>
 
     <div class="card">
       <form id="addForm">
-        <input type="text" id="owner" placeholder="Ime / Firma / Proekt" required />
-        <input type="text" id="url" placeholder="Zakachi link (https://...)" required />
-        <input type="text" id="ports" placeholder="Portove (po podrazbirane: 80, 443, 8080, 3000)" />
-        <button type="submit">+ Zakachi link</button>
+        <input type="text" id="owner" placeholder="Име / Фирма / Проект" required />
+        <input type="text" id="url" placeholder="Закачи линк (https://...)" required />
+        <input type="text" id="ports" placeholder="Портове (по подразбиране: 80, 443, 8080, 3000)" />
+        <button type="submit">+ Закачи линк</button>
       </form>
     </div>
 
-    <div class="card" id="targetsBox">Zarejdane na zakachenite linkove i jivija monitoring...</div>
+    <div class="card" id="targetsBox">Зареждане на закачените линкове и живия мониторинг...</div>
 
     <div class="card">
       <div class="section-title">
-        <strong>☁️ Hosting dostavchitsi (alternativi i dopulneniya kum Render)</strong>
-        <a class="action-btn btn-ghost" href="https://dashboard.render.com/" target="_blank" rel="noopener">Otvori Render Dashboard</a>
+        <strong>☁️ Хостинг доставчици (алтернативи и допълнения към Render)</strong>
+        <a class="action-btn btn-ghost" href="https://dashboard.render.com/" target="_blank" rel="noopener">Отвори таблото на Render</a>
       </div>
       <div class="grid-3">
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE TRIAL / STARTER</span>
-            <span class="plan-tag paid">PLATEN PO POTREBLENIE</span>
+            <span class="plan-tag">БЕЗПЛАТЕН / СТАРТОВ</span>
+            <span class="plan-tag paid">ПЛАТЕН СПОРЕД ПОТРЕБЛЕНИЕ</span>
             <h3>Render</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplaten start za testove i web uslugi (pri bezdeystvie moze da zaspiva i da se subuzhda pri zaqvka).<br/>
-              <strong>PLATEN:</strong> Postoyanni instansii bez zaspivane, poveche RAM/CPU i po-dobur uptime za produktsionni saytove.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатен старт за тестове и уеб услуги (при бездействие може да заспива и да се събужда при заявка).<br/>
+              <strong>ПЛАТЕН:</strong> Постоянни инстанции без заспиване, повече RAM/CPU и по-висока непрекъсваемост за реални сайтове.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Render Dashboard</a>
-            <a class="action-btn btn-dark" href="https://render.com/" target="_blank" rel="noopener">Render Home</a>
+            <a class="action-btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Табло на Render</a>
+            <a class="action-btn btn-dark" href="https://render.com/" target="_blank" rel="noopener">Начална страница</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE CREDITS</span>
-            <span class="plan-tag paid">PLATENI PLANOVE</span>
+            <span class="plan-tag">БЕЗПЛАТНИ КРЕДИТИ</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ПЛАНОВЕ</span>
             <h3>Railway</h3>
             <div class="sub">
-              <strong>FREE:</strong> Startovi bezplatni krediti za testvane na Node.js, Python i konteyneri ot GitHub.<br/>
-              <strong>PLATEN:</strong> Mesechni planove i resursi spored izpolzvana pamet, CPU i mrezhov trafík.
+              <strong>БЕЗПЛАТЕН:</strong> Стартови безплатни кредити за тестване на Node.js, Python и контейнери от GitHub.<br/>
+              <strong>ПЛАТЕН:</strong> Месечни планове и ресурси според използвана памет, процесор и мрежов трафик.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://railway.com/" target="_blank" rel="noopener">Otvori Railway</a>
+            <a class="action-btn" href="https://railway.com/" target="_blank" rel="noopener">Отвори Railway</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE ALLOWANCE</span>
-            <span class="plan-tag paid">PLATENI MASHINI</span>
+            <span class="plan-tag">БЕЗПЛАТЕН РЕСУРС</span>
+            <span class="plan-tag paid">ПЛАТЕНИ МАШИНИ</span>
             <h3>Fly.io</h3>
             <div class="sub">
-              <strong>FREE:</strong> Ogranichen bezplaten resurs za konteyneri blizo do potrebitelite i testovi na portove.<br/>
-              <strong>PLATEN:</strong> Dopalnitelni VM instansii, poveche pamet, diskove i po-dulg aktivnosten rezhim.
+              <strong>БЕЗПЛАТЕН:</strong> Ограничен безплатен ресурс за контейнери близо до потребителите и тестове на портове.<br/>
+              <strong>ПЛАТЕН:</strong> Допълнителни виртуални машини, повече памет, дискове и по-дълъг активен режим.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://fly.io/" target="_blank" rel="noopener">Otvori Fly.io</a>
+            <a class="action-btn" href="https://fly.io/" target="_blank" rel="noopener">Отвори Fly.io</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE TIER</span>
-            <span class="plan-tag paid">PLATENI INSTANSII</span>
+            <span class="plan-tag">БЕЗПЛАТНО НИВО</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ИНСТАНЦИИ</span>
             <h3>Koyeb</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplaten start za web uslugi i worker-i direktno ot GitHub repo s HTTPS.<br/>
-              <strong>PLATEN:</strong> Po-moshtni instansii, skalirane i poveche ednovremenni uslugi.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатен старт за уеб услуги и фонови процеси директно от GitHub хранилище с HTTPS.<br/>
+              <strong>ПЛАТЕН:</strong> По-мощни инстанции, мащабиране и повече едновременни услуги.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://www.koyeb.com/" target="_blank" rel="noopener">Otvori Koyeb</a>
+            <a class="action-btn" href="https://www.koyeb.com/" target="_blank" rel="noopener">Отвори Koyeb</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE HOBBY</span>
-            <span class="plan-tag paid">PRO / ENTERPRISE</span>
-            <h3>Vercel & Cloudflare Workers</h3>
+            <span class="plan-tag">БЕЗПЛАТЕН ХОБИ ПЛАН</span>
+            <span class="plan-tag paid">ПРОФЕСИОНАЛНИ ПЛАНОВЕ</span>
+            <h3>Vercel и Cloudflare Workers</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplatni planove za front-end, API edge funktsii i burzi web uslugi (bez klasichen <code>fs</code> disk pri Workers).<br/>
-              <strong>PLATEN:</strong> Po-visoki limiti na zaqvki, bandwidth, ekypni funktsii i dopulnitelni uslugi.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатни планове за интерфейс, API функции и бързи уеб услуги (без класически <code>fs</code> диск при Workers).<br/>
+              <strong>ПЛАТЕН:</strong> По-високи лимити на заявки, трафик, екипни функции и допълнителни услуги.
             </div>
           </div>
           <div class="btn-row">
@@ -276,50 +276,50 @@
 
     <div class="card">
       <div class="section-title">
-        <strong>📡 Bezplatni monitoring i ping uslugi (za LIVE status i keep-alive)</strong>
-        <button class="action-btn btn-ghost" onclick="copyHealthUrl()">Kopiray URL za ping: /api/health</button>
+        <strong>📡 Безплатни инструменти за мониторинг и пинг (за статус LIVE и поддържане на връзката)</strong>
+        <button class="action-btn btn-ghost" onclick="copyHealthUrl()">Копирай URL за пинг: /api/health</button>
       </div>
       <div class="grid-3">
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE PLAN</span>
-            <span class="plan-tag paid">PRO PLANOVE</span>
+            <span class="plan-tag">БЕЗПЛАТЕН ПЛАН</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ПЛАНОВЕ</span>
             <h3>UptimeRobot</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplaten HTTP/HTTPS i port monitoring prez zadaden interval (kum <code>/api/health</code>) s alarmi pri padane.<br/>
-              <strong>PLATEN:</strong> Po-chest interval na proverka, poveche monitori, SMS/glasovi izvestiya i SSL alarmi.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатен HTTP/HTTPS и портов мониторинг през зададен интервал (към <code>/api/health</code>) с известия при спад.<br/>
+              <strong>ПЛАТЕН:</strong> По-чест интервал на проверка, повече монитори, SMS/гласови сигнали и SSL предупреждения.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://uptimerobot.com/" target="_blank" rel="noopener">Otvori UptimeRobot</a>
-            <button class="action-btn btn-dark" onclick="copyHealthUrl()">Kopiray Health URL</button>
+            <a class="action-btn" href="https://uptimerobot.com/" target="_blank" rel="noopener">Отвори UptimeRobot</a>
+            <button class="action-btn btn-dark" onclick="copyHealthUrl()">Копирай Health URL</button>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE ACCOUNT</span>
-            <span class="plan-tag paid">PAID / HIGHER LIMITS</span>
+            <span class="plan-tag">БЕЗПЛАТЕН АКАУНТ</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ЛИМИТИ</span>
             <h3>Cron-job.org</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplatni periodichni HTTP/ping zaqvki po razpisanie kum <code>/api/health</code> ili <code>/api/scan</code>.<br/>
-              <strong>PLATEN:</strong> Po-chesti intervali, poveche zadachi i po-golyama istoriya na izpulneniyata.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатни периодични HTTP/пинг заявки по разписание към <code>/api/health</code> или <code>/api/scan</code>.<br/>
+              <strong>ПЛАТЕН:</strong> По-чести интервали, повече задачи и по-дълга история на изпълненията.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://cron-job.org/" target="_blank" rel="noopener">Otvori Cron-job.org</a>
-            <button class="action-btn btn-dark" onclick="copyHealthUrl()">Kopiray Health URL</button>
+            <a class="action-btn" href="https://cron-job.org/" target="_blank" rel="noopener">Отвори Cron-job.org</a>
+            <button class="action-btn btn-dark" onclick="copyHealthUrl()">Копирай Health URL</button>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE TIER</span>
-            <span class="plan-tag paid">PLATENI PLANOVE</span>
-            <h3>Better Stack & Healthchecks.io</h3>
+            <span class="plan-tag">БЕЗПЛАТНО НИВО</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ПЛАНОВЕ</span>
+            <h3>Better Stack и Healthchecks.io</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplatni status stranitsi, uptime proverki i heartbeat/ping sledene na zadachi.<br/>
-              <strong>PLATEN:</strong> Po-kratki intervali, on-call grafitsi, poveche integratsii i razshireni alarmi.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатни страници за състояние, проверки за наличност и следене на периодични задачи.<br/>
+              <strong>ПЛАТЕН:</strong> По-кратки интервали, дежурни графици, повече интеграции и разширени сигнали.
             </div>
           </div>
           <div class="btn-row">
@@ -332,50 +332,50 @@
 
     <div class="card">
       <div class="section-title">
-        <strong>🤖 Platformi i resheniya za botove (Telegram, Discord, webhooks, avtomatizatsiya)</strong>
+        <strong>🤖 Платформи и решения за ботове (Telegram, Discord, webhooks, автоматизация)</strong>
         <a class="action-btn btn-ghost" href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">Telegram @REDSOFTWARETEAM</a>
       </div>
       <div class="grid-3">
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE BOT API</span>
-            <span class="plan-tag paid">PLATEN HOSTING ZA BOT</span>
+            <span class="plan-tag">БЕЗПЛАТНО BOT API</span>
+            <span class="plan-tag paid">ПЛАТЕН ХОСТИНГ ЗА БОТ</span>
             <h3>Telegram Bot API (@BotFather)</h3>
             <div class="sub">
-              <strong>FREE:</strong> Samoto Telegram Bot API i suzdavaneto na bot prez <code>@BotFather</code> sa bezplatni za real-time izvestiya i komandi (<code>LIVE</code>, <code>PORT OPEN</code>, <code>ALERT</code>).<br/>
-              <strong>PLATEN:</strong> Platen sarnen ili cloud hosting ako botut raboti 24/7 s goljam trafík ili dopulnitelni uslugi.
+              <strong>БЕЗПЛАТЕН:</strong> Самото Telegram Bot API и създаването на бот през <code>@BotFather</code> са безплатни за известия в реално време и команди (<code>LIVE</code>, <code>PORT OPEN</code>, <code>ALERT</code>).<br/>
+              <strong>ПЛАТЕН:</strong> Платен сървърен или облачен хостинг, ако ботът работи денонощно с голям трафик или допълнителни услуги.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://t.me/BotFather" target="_blank" rel="noopener">Otvori @BotFather</a>
+            <a class="action-btn" href="https://t.me/BotFather" target="_blank" rel="noopener">Отвори @BotFather</a>
             <a class="action-btn btn-dark" href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE WEBHOOKS</span>
-            <span class="plan-tag paid">DISCORD NITRO / SERVER BOOST</span>
+            <span class="plan-tag">БЕЗПЛАТНИ WEBHOOK-ОВЕ</span>
+            <span class="plan-tag paid">NITRO / SERVER BOOST</span>
             <h3>Discord Webhooks</h3>
             <div class="sub">
-              <strong>FREE:</strong> Webhook izvestiyata v Discord kanal prez HTTP POST zaqvka pri promyana na status ili otvoren port sa bezplatni.<br/>
-              <strong>PLATEN:</strong> Discord Nitro / Server Boost e samo za kachestvo/funktsii v survara i ne e zadulzhitelen za webhook-ove.
+              <strong>БЕЗПЛАТЕН:</strong> Известията в Discord канал през HTTP POST заявка при промяна на статус или отворен порт са безплатни.<br/>
+              <strong>ПЛАТЕН:</strong> Платените абонаменти и бустове в Discord са за функции и качество в сървъра и не са нужни за webhook известия.
             </div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://discord.com/" target="_blank" rel="noopener">Otvori Discord</a>
-            <a class="action-btn btn-dark" href="https://discord.com/developers/docs/resources/webhook" target="_blank" rel="noopener">Webhook Docs</a>
+            <a class="action-btn" href="https://discord.com/" target="_blank" rel="noopener">Отвори Discord</a>
+            <a class="action-btn btn-dark" href="https://discord.com/developers/docs/resources/webhook" target="_blank" rel="noopener">Документация Webhook</a>
           </div>
         </div>
 
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE / SELF-HOST</span>
-            <span class="plan-tag paid">PLATENI PLANOVE</span>
-            <h3>n8n, Make & Pipedream</h3>
+            <span class="plan-tag">БЕЗПЛАТНО / СОБСТВЕН ХОСТ</span>
+            <span class="plan-tag paid">ПЛАТЕНИ ПЛАНОВЕ</span>
+            <h3>n8n, Make и Pipedream</h3>
             <div class="sub">
-              <strong>FREE:</strong> Bezplatni niva/krediti ili self-host variant (pri n8n) za svurzuvane na webhooks, HTTP proverki i izvestiya.<br/>
-              <strong>PLATEN:</strong> Mesechni planove s poveche operatsii/izpulneniya, po-kratki intervali i ekypni funktsii.
+              <strong>БЕЗПЛАТЕН:</strong> Безплатни нива/кредити или самостоятелно пускане (при n8n) за свързване на webhook-ове, HTTP проверки и известия.<br/>
+              <strong>ПЛАТЕН:</strong> Месечни планове с повече операции/изпълнения, по-кратки интервали и екипни възможности.
             </div>
           </div>
           <div class="btn-row">
@@ -388,45 +388,45 @@
     </div>
 
     <div class="card">
-      <strong>🔗 Kak se vurzvát kum REDSOFTWARETEAM-HOSTING-MONITORING</strong>
+      <strong>🔗 Как се свързват към REDSOFTWARETEAM-HOSTING-MONITORING</strong>
       <ol class="steps-list">
-        <li>Publikuvash sayta v <strong>Render</strong> (ili drug hosting) i proverqvash, che <code>https://TVOY-SAYT.onrender.com/api/health</code> vrushta <code>200 OK</code>.</li>
-        <li>Slagash tozi <code>/api/health</code> URL v <strong>UptimeRobot</strong> ili <strong>Cron-job.org</strong>, za da ima redoven vunshen ping i da stoi buden.</li>
-        <li>Po zhelanie dobavyash izprashane na izvestie kum <strong>Telegram bot</strong> ili <strong>Discord webhook</strong>, kogato nyakoya tsel smeni statusa si ot <code>LIVE</code> na <code>ALERT / CHECK</code>.</li>
+        <li>Публикуваш сайта в <strong>Render</strong> (или друг хостинг) и проверяваш, че <code>https://TVOY-SAYT.onrender.com/api/health</code> връща <code>200 OK</code>.</li>
+        <li>Слагаш този <code>/api/health</code> адрес в <strong>UptimeRobot</strong> или <strong>Cron-job.org</strong>, за да има редовен външен пинг и да стои активен.</li>
+        <li>По желание добавяш изпращане на известие към <strong>Telegram бот</strong> или <strong>Discord webhook</strong>, когато някоя цел смени статуса си от <code>LIVE</code> на <code>ALERT / CHECK</code>.</li>
       </ol>
     </div>
 
     <div class="card">
-      <strong>RED SOFTWARE TEAM LTD · Hosting, saytove i monitoring</strong>
+      <strong>RED SOFTWARE TEAM LTD · Хостинг, сайтове и мониторинг</strong>
       <div class="grid-3">
         <div class="box-item">
           <div>
-            <span class="plan-tag">FREE TEST / DEMO</span>
-            <h3>Starter Web & Monitoring</h3>
-            <div class="sub">Izrabotka i puskane na ueb sayt/prilozhenie, proverka na portove i aktiven monitoring.</div>
+            <span class="plan-tag">БЕЗПЛАТЕН ТЕСТ / ДЕМО</span>
+            <h3>Starter Web и мониторинг</h3>
+            <div class="sub">Изработка и пускане на уеб сайт/приложение, проверка на портове и активен мониторинг.</div>
           </div>
           <div class="btn-row">
-            <span class="pill-live">OT 50€</span>
+            <span class="pill-live">ОТ 50€</span>
           </div>
         </div>
         <div class="box-item">
           <div>
-            <span class="plan-tag">LIVE AFTER BUILD</span>
-            <h3>Render & Hosting Control</h3>
-            <div class="sub">Burz deploy, proverka na statusa sled build i kontrol na dostupnostta na proektite.</div>
+            <span class="plan-tag">LIVE СЛЕД BUILD</span>
+            <h3>Render и контрол на хостинга</h3>
+            <div class="sub">Бърз деплой, проверка на статуса след build и контрол на достъпността на проектите.</div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Render Dashboard</a>
+            <a class="action-btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Табло на Render</a>
           </div>
         </div>
         <div class="box-item">
           <div>
-            <span class="plan-tag">DIREKTNA VRUZKA</span>
-            <h3>Vruzka s ekipa</h3>
-            <div class="sub">Telefon: <strong>0879101752</strong> · Telegram: <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a></div>
+            <span class="plan-tag">ДИРЕКТНА ВРЪЗКА</span>
+            <h3>Връзка с екипа</h3>
+            <div class="sub">Телефон: <strong>0879101752</strong> · Telegram: <a href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">@REDSOFTWARETEAM</a></div>
           </div>
           <div class="btn-row">
-            <a class="action-btn" href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">Pishi v Telegram</a>
+            <a class="action-btn" href="https://t.me/REDSOFTWARETEAM" target="_blank" rel="noopener">Пиши в Telegram</a>
           </div>
         </div>
       </div>
@@ -441,7 +441,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(healthUrl).catch(() => {});
       }
-      alert('Kopiran URL za ping/monitoring: ' + healthUrl);
+      alert('Копиран адрес за пинг/мониторинг: ' + healthUrl);
     }
 
     function parsePorts(val) {
@@ -454,16 +454,16 @@
 
     function render(items) {
       if (!items || !items.length) {
-        box.innerHTML = '<span style="color:#9c9eb0;">Vse oshte nyama zakacheni linkove. Vuvedi adres po-gore i natisni „+ Zakachi link“, za da vidish statusa LIVE sled build.</span>';
+        box.innerHTML = '<span style="color:#9c9eb0;">Все още няма закачени линкове. Въведи адрес по-горе и натисни „+ Закачи линк“, за да видиш статуса LIVE след build.</span>';
         return;
       }
 
       box.innerHTML = items.map(t => {
         const isLive = Boolean(t.online);
         const liveTag = '<span class="pill-live">' + (isLive ? 'LIVE' : 'OFFLINE') + '</span>';
-        const stateTag = '<span class="' + (isLive ? 'pill-ok' : 'pill-warn') + '">' + (t.liveLabel || (isLive ? 'LIVE SLED BUILD' : 'CHECK / BUILD')) + '</span>';
+        const stateTag = '<span class="' + (isLive ? 'pill-ok' : 'pill-warn') + '">' + (t.liveLabel || (isLive ? 'LIVE СЛЕД BUILD' : 'CHECK / BUILD')) + '</span>';
         const portsHtml = (t.portResults || []).map(p =>
-          '<span class="port ' + (p.open ? 'open' : 'closed') + '">Port ' + p.port + ': ' + (p.open ? 'OPEN (' + p.ms + 'ms)' : 'CLOSED') + '</span>'
+          '<span class="port ' + (p.open ? 'open' : 'closed') + '">Порт ' + p.port + ': ' + (p.open ? 'ОТВОРЕН (' + p.ms + 'ms)' : 'ЗАТВОРЕН') + '</span>'
         ).join('');
 
         return '<div class="target">' +
@@ -472,10 +472,10 @@
             '<div class="badges">' + liveTag + stateTag + '</div>' +
           '</div>' +
           '<div class="ports">' + portsHtml + '</div>' +
-          '<div class="meta">Build: ' + (t.buildState || 'BUILD OK') + ' | HTTP: ' + (t.httpCode || '-') + ' | Latency: ' + (t.latencyMs || 0) + ' ms | SSL: ' + (t.ssl ? 'DA' : 'PROVERKA') + ' | ' + (t.note || '') + ' | Provereno: ' + (t.lastCheck || '-') + '</div>' +
+          '<div class="meta">Build: ' + (t.buildState || 'BUILD OK') + ' | HTTP: ' + (t.httpCode || '-') + ' | Време за отговор: ' + (t.latencyMs || 0) + ' ms | SSL: ' + (t.ssl ? 'ДА' : 'ПРОВЕРКА') + ' | ' + (t.note || '') + ' | Проверено: ' + (t.lastCheck || '-') + '</div>' +
           '<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">' +
-            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="checkOne(' + t.id + ')">Proveri LIVE & portove</button>' +
-            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="removeOne(' + t.id + ')">Premahni</button>' +
+            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="checkOne(' + t.id + ')">Провери LIVE и портове</button>' +
+            '<button class="btn-dark" style="padding:6px 12px; font-size:0.8rem;" onclick="removeOne(' + t.id + ')">Премахни</button>' +
           '</div>' +
         '</div>';
       }).join('');
